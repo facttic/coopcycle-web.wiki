@@ -19,4 +19,4 @@ Iniciativa impulsada por [FACTTIC](http://facttic.org.ar/) con el objetivo de ll
 
 ## Guía de desarrollo
 
-La siguiente guía contiene instrucciones paso a paso e información útil y necesaria para la puesta de ambientes de pruebas de las plataforma [**coopcycle/web**](/Guía-de-desarrollo).
+La siguiente guía contiene instrucciones paso a paso e información útil y necesaria para la puesta de ambientes de pruebas de las plataforma [**coopcycle/web**](/facttic/coopcycle-web/wiki/Guía-de-desarrollo).
