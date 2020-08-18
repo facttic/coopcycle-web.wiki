@@ -4,7 +4,7 @@
 
 + **1.** [Acerca de CoopCycle](#acerca-de-coopcycle)
   +  **1.1.** [La federación](#la-federación)
-  +  **1.2.** [CoopCycle Argentina](#ccopcycle-argentina)
+  +  **1.2.** [CoopCycle Argentina](#coopcycle-argentina)
 + **2.** [Guía de desarrollo](#guía-de-desarrollo)
 
 ## Acerca de CoopCycle
