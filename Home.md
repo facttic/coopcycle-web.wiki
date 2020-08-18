@@ -13,8 +13,6 @@
 
 [CoopCycle](https://coopcycle.org/es/) es una federación de cooperativas de entrega por bicicleta. Gobernada democráticamente por las cooperativas, su fundamento es la solidaridad entre ellas, lo cual les permite reducir sus costos mediante la mutualización de los servicios. Crea una fuerza colectiva para negociar, y para defender los derechos de lxs repartidorxs.
 
-https://github.com/coopcycle/
-
 ### CoopCycle Argentina
 
 La iniciativa es impulsada por [FACTTIC](http://facttic.org.ar/) con el objetivo de llevar a cabo la localización total de la plataforma en Argentina. El proyecto pretende guíar y capacitar trabajadorxs para fomentar la utilización de CoopCycle a nivel territorial.
