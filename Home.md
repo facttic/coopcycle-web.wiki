@@ -15,7 +15,7 @@
 
 ### CoopCycle Argentina
 
-La iniciativa es impulsada por [FACTTIC](http://facttic.org.ar/) con el objetivo de llevar a cabo la localización total de la plataforma en Argentina. El proyecto pretende guíar y capacitar trabajadorxs para fomentar la utilización de CoopCycle a nivel territorial.
+Iniciativa impulsada por [FACTTIC](http://facttic.org.ar/) con el objetivo de llevar a cabo la localización total de la plataforma en Argentina. El proyecto pretende guíar y capacitar trabajadorxs para fomentar la utilización de CoopCycle a nivel territorial.
 
 ## Guía de desarrollo
 
