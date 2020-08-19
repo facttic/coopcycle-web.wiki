@@ -14,10 +14,10 @@ Renombrar el archivo `.env.dist` a `.env` y completar los campos:
 
 + `GOOGLE_API_KEY`
 
-Al abrir la plataforma en el navegador (más adelante detallo ese paso), por alguna razón me pide permisos de lectura en un archivo `/var/jwt/private.pem`. Quizas esto sea manejado de otra manera en un futuro. De momento le di permisos de lectura a `others` manualmente:
+Al abrir la plataforma en el navegador (más adelante detallo ese paso), por alguna razón me pide permisos de lectura en un archivo `var/jwt/private.pem`. Quizas esto sea manejado de otra manera en un futuro. De momento le di permisos de lectura a `others` manualmente:
 
 ```bash
-sudo chmod 604 /var/jwt/private.pem
+sudo chmod 604 var/jwt/private.pem
 ```
 
 #### Permisos
