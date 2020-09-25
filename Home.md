@@ -12,7 +12,22 @@
     + **2.1.1.** [Variables de ambiente](#Variables-de-ambiente)
     + **2.1.2.** [Permisos](#Permisos)
     + **2.1.3.** [Inicialización](#Inicialización)
-  + **2.2.** [Configuración de plataforma](#Configuración-de-plataforma)
+  + **2.2.** [Cuentas de prueba](#Cuentas-de-prueba)
+    + **2.2.1.** [Cuentas de CoopCycle](#Cuentas-de-CoopCycle)
+    + **2.2.1.** [Cuentas de Mercadopago](#Cuentas-de-Mercadopago)
+  + **2.3.** [Configuración de Plataforma](#Configuración-de-Plataforma)
+    + **2.3.1** [Ajustes](#Ajustes)
+  + **2.4.** [Configuración de Restaurant](#Configuración-de-Restaurant)
+    + **2.4.1** [Configuración de medio de pago](#Configuración-de-medio-de-pago)
+  + **2.5.** [Checkout de prueba](#Checkout-de-prueba)
+    + **2.5.1** [Selección de menú](#Selección-de-menú)
+    + **2.5.2** [Dirección](#Dirección)
+    + **2.5.3** [Realizar Pago](#Realizar-pago)
+  + **2.6.** [Aceptación de pedido](#Aceptación-de-pedido)
+  + **2.7.** [Asignación de tareas](#Asignación-de-tareas)
+    + **2.7.1** [Asignar Rider](#Asignar-Rider)
+    + **2.7.2** [Asignar tareas](#Asignar-tareas)
+  + **2.8.** [Realizar tareas](#Realizar-tareas)
 
 ---
 
@@ -107,16 +122,16 @@ Al finalizar, podremos visitar `localhost` e ingresar a la plataforma. Deberíam
 
 ### Cuentas de prueba
 
-A continuación se detallan instrucciones e información esencial para configurar los parámetros obligatorios de la plataforma.
+#### Cuentas de CoopCycle
 
-#### Administración
+##### Administración
 
 Acceso a todas las funciones de la plataforma, incluso restaurants, edición de su configuración, menú y productos.
 
 + **cuenta:** `admin`
 + **password:** `admin`
 
-#### Restaurant
+##### Restaurant
 
 Acceso a un restaurant, conexión con el medio de pagos de la plataforma, edición de menú y productos.
 
@@ -125,7 +140,7 @@ Acceso a un restaurant, conexión con el medio de pagos de la plataforma, edici�
 
 > Reemplazar `xx` por un número del `1` al `50`, correspondiente a los 50 restaurants de prueba cargados.
 
-#### Tienda
+##### Tienda
 
 Acceso a tienda, conexión con el medio de pagos de la plataforma, edición de catálogo y productos.
 
@@ -134,7 +149,7 @@ Acceso a tienda, conexión con el medio de pagos de la plataforma, edición de c
 
 > Reemplazar `xx` por un número del `1` al `25`, correspondiente a los 25 restaurants de prueba cargados.
 
-#### Rider
+##### Rider
 
 Acceso a mi información personal, pedidos asignados, direcciones, entregas y seguimiento de tareas.
 
@@ -143,12 +158,171 @@ Acceso a mi información personal, pedidos asignados, direcciones, entregas y se
 
 > Reemplazar `xx` por un número del `1` al `50`, correspondiente a los 50 riders de prueba cargados.
 
+#### Cuentas de Mercadopago
+
+Para poder utilizar el medio de pago es necesario crear cuentas de prueba de Mercadopago. Se deben crear 3 cuentas, una para la plataforma (Marketplate), otra para el restaurant y otra para una cuenta de comprador. Esta cuentas deberán ser las utilizadas para la **configuración de la plataforma**, **configuración de restaurant** y durante el **checkout de compra**.
+
+##### Crear cuentas de prueba
+
+```bash
+curl -X POST \
+-H "Content-Type: application/json" \
+"https://api.mercadopago.com/users/test_user?access_token=ACCESS_TOKEN" \
+-d '{"site_id":"MLA"}'
+```
+
+> El valor de `ACCESS_TOKEN` se obtiene en la configuración de credenciales de tu cuenta de mercadopago, en [Mercadopago developers](https://mercadopago.com.ar/developers).
+
 ---
 
-### Configuración de plataforma
+### Configuración de Plataforma
 
-Barra de navegación
+A continuación se detallan instrucciones e información esencial para configurar los parámetros obligatorios de la plataforma.
 
-![navbar-conf](public/navbar-conf.png)
+![Barra de navegación](public/navbar-conf.png)
 
-En la barra de navegación clickear en **Configuración**, luego **Ajustes**.
+#### Ajustes
+
+En la barra de navegación clickear en **Configuración**, luego **Ajustes**. Configurar:
+
++ Email de administración
++ Número de teléfono
++ Credenciales de Mercadopago: completar los 5 campos.
++ Clave API de google
++ Moneda
+
+> Luego de completar los datos mencionados será posible conectar las cuentas de Mercadopago de Restaurants con la plataforma.
+
+---
+
+### Configuración de Restaurant
+
+La configuración de restaurants se debe realizar con una cuenta `administrador` o `restaurant`.
+
+#### Configuración de medio de pago
+
+La configuración del medio de pago implica conectar la cuenta de Mercadopago de un restaurant con la cuenta de Mercadopago de la plataforma. Para ello se intentará iniciar sesión en Mercadopago. Si ya existe una sesión abierta, la conexión se dará automáticamente a hacer click en el botón Conectar. Por ello es recomendable verificar si existen sesiones activas en Mercadopago antes de realizar la conexión.
+
++ Ingresar a un restaurant.
++ Clickear en **Pago**, en el panel de navegación de la izquierda.
++ Click en **Conectar con Mercadopago**.
+
+---
+
+### Checkout de prueba
+
+Una vez configurado el ambiente, la plataforma y un restaurant, podemos proceder a realizar una prueba de compra. Se puede realizar con la cuenta de administración. En éste ejemplo se utiliza el restaurant de prueba con id `40`. Es necesario configurar el medio de pago para éste restaurant o bien utilizar otro restaurant de prueba.
+
+#### Selección de menú
+
++ Ingresamos a `http://localhost/es/restaurant/40` para ver el menú disponible.
++ Ingresamos una dirección de recibo del envío cercana al restaurant. Por ejemplo: `Catamarca 2000 CABA`. Al aparecer la sugerencia de Google, hacer click en la dirección completa.
++ Seleccionamos productos hasta superar el monto mínimo de pedido `15,00 ARS` y hacemos click en **Pedir**.
+
+
+<p align="center">
+  <img src="public/ingrese-su-direccion.png">
+</p>
+
+#### Dirección
+
+En éste paso es posible describir instrucciones para encontrar el domicilio y dejar comentarios al restaurant. No es necesario agregar mucho más para realizar las pruebas. Podemos simplemente hacer click en **Pedir**.
+
+#### Realizar pago
+
+En éste paso ingresaremos la información necesaria para completar el pago
+
+##### Detalles del comprador
+
++ Ingresar email de la cuenta de comprador
++ Seleccionar tipo de documento
++ Ingreasr número de documento
+
+##### Información de su pago
+
+> Utilizar nombre de titular y números de las tarjetas de prueba en la sección [Pruebas de Mercadopago](https://www.mercadopago.com.ar/developers/es/guides/online-payments/web-tokenize-checkout/testing/)
+
++ Ingresar nombre de titular de la tarjeta de crédito a utilizar
++ Ingresar datos de la tarjeta: número, vencimiento, cvc
++ Hacer click en **Pagar xx,xx ARS**
+
+> A este punto se ha realizado la autorización de un pago por `xx,xx ARS`, es decir, una reserva de fondos que luego podrá ser capturada.
+> El flujo de un pago finaliza cuando el pedido es entregado por una cuenta **Rider**.
+
+<p align="center">
+  <img src="public/orden-pendiente.png">
+</p>
+<p align="center">
+  Orden de compra pendiente de confirmación por parte del restaurant
+</p>
+
+### Aceptación de pedido
+
++ Ingresar con una cuenta **Restaurant** o **Admin**
++ Ir a **Pedidos** en el **Panel de Administración**
++ Hacer click en el número de orden
++ Hacer click en **Aceptar**
+
+<p align="center">
+  <img src="public/aceptar-orden.png">
+</p>
+<p align="center">
+  Panel de administración de Restaurant de una orden de compra
+</p>
+
+<p align="center">
+  <img src="public/orden-aceptada.png">
+</p>
+<p align="center">
+  Luego de aceptar, se puede observar la actualización de la orden de compra
+</p>
+
+### Asignación de tareas
+
+La asignación de tareas corre por cuenta del restaurant e implica seleccionar una cuenta **Rider** encargada de recibir y entregar el pedido.
+
++ Ir al Panel e control o visitar `http://localhost/admin/dashboard`.
++ Podemos observar la opden aceptada y los puntos de recepción y entrega dibujados en el mapa.
+
+#### Asignar Rider
+
+En el cuadro de **Asignado** aprecerán las cuentas **Rider** disponibles para realizar tareas. De no contar con ninguna, debemos asignar alguna. Simplemente clickeamos en el botón `+`, seleccionamos una cuenta de la lista y hacemos click en **Añadir**.
+
+#### Asignar tareas
+
+En el cuadro titulado **No asignado** podremos ver 2 tareas nuevas, que corresponden a la orden aceptada recientemente. La primera es la tarea de recepción del pedido, la segunda corresponde a la entrega de éste, y ambas están ligadas. Es decir, no pueden asignarse a distintas cuentas **Rider**.
+
++ Arrastrar una de las tareas hacia el cuadro **Asignado**, en el bloque de la cuenta **Rider** asignada anteriormente.
++ Observar que ambas tareas se mueven al cuadro
+
+### Realizar tareas
+
+Las tareas pueden ser marcadas como realizadas tanto por una cuenta de **Administración** como con una cuenta de **Rider**. En éste ejemplo utilizaremos una cuenta de **Administración**.
+
+#### Recogida de paquete
+
++ Hacer doble click en la primer tarea
++ Hacer click en el botón **Modificar**, luego click en **Completar**
++ Aparece una modal donde es posible ingresar comentarios. Obviar esa opción y hacer click en **Completar**.
+
+<p align="center">
+  <img src="public/paquete-recogido.png">
+</p>
+<p align="center">
+  Luego de completar la primera tarea de recolección, se puede observar la actualización de la orden de compra
+</p>
+
+#### Entrega de paquete
+
++ Hacer doble click en la segunda tarea
++ Hacer click en el botón **Modificar**, luego click en **Completar**
++ Aparece una modal donde es posible ingresar comentarios. Obviar esa opción y hacer click en **Completar**.
+
+<p align="center">
+  <img src="public/paquete-entregado.png">
+</p>
+<p align="center">
+  Luego de completar la primera tarea de recolección, se puede observar la actualización de la orden de compra
+</p>
+
+> Al realizar la entrega del paquete, el pago previamente autorizado es capturado.
