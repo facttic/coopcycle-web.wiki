@@ -1,7 +1,5 @@
 # CoopCycle
 
----
-
 ## Contenido
 
 + **1.** [Acerca de CoopCycle](#Acerca-de-CoopCycle)
@@ -28,6 +26,8 @@
     + **2.7.1** [Asignar Rider](#Asignar-Rider)
     + **2.7.2** [Asignar tareas](#Asignar-tareas)
   + **2.8.** [Realizar tareas](#Realizar-tareas)
+    + **2.8.1** [Recogida de paquete](#Recogida-de-paquete)
+    + **2.8.2** [Entrega de paquete](#Entrega-de-paquete)
 
 ---
 
@@ -253,8 +253,9 @@ En éste paso ingresaremos la información necesaria para completar el pago
   <img src="public/orden-pendiente.png">
 </p>
 <p align="center">
-  Orden de compra pendiente de confirmación por parte del restaurant
+  <i>Orden de compra pendiente de confirmación por parte del restaurant</i>
 </p>
+<br /><br />
 
 ### Aceptación de pedido
 
@@ -267,15 +268,17 @@ En éste paso ingresaremos la información necesaria para completar el pago
   <img src="public/aceptar-orden.png">
 </p>
 <p align="center">
-  Panel de administración de Restaurant de una orden de compra
+  <i>Panel de administración de Restaurant de una orden de compra</i>
 </p>
+<br /><br />
 
 <p align="center">
   <img src="public/orden-aceptada.png">
 </p>
 <p align="center">
-  Luego de aceptar, se puede observar la actualización de la orden de compra
+  <i>Luego de aceptar, se puede observar la actualización de la orden de compra</i>
 </p>
+<br /><br />
 
 ### Asignación de tareas
 
@@ -309,8 +312,9 @@ Las tareas pueden ser marcadas como realizadas tanto por una cuenta de **Adminis
   <img src="public/paquete-recogido.png">
 </p>
 <p align="center">
-  Luego de completar la primera tarea de recolección, se puede observar la actualización de la orden de compra
+  <i>Luego de completar la primera tarea de recolección, se puede observar la actualización de la orden de compra</i>
 </p>
+<br /><br />
 
 #### Entrega de paquete
 
@@ -322,7 +326,8 @@ Las tareas pueden ser marcadas como realizadas tanto por una cuenta de **Adminis
   <img src="public/paquete-entregado.png">
 </p>
 <p align="center">
-  Luego de completar la primera tarea de recolección, se puede observar la actualización de la orden de compra
+  <i>Luego de completar la primera tarea de recolección, se puede observar la actualización de la orden de compra</i>
 </p>
+<br /><br />
 
 > Al realizar la entrega del paquete, el pago previamente autorizado es capturado.
