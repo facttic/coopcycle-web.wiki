@@ -282,7 +282,7 @@ En éste paso ingresaremos la información necesaria para completar el pago
 
 ### Asignación de tareas
 
-La asignación de tareas corre por cuenta del restaurant e implica seleccionar una cuenta **Rider** encargada de recibir y entregar el pedido.
+La asignación de tareas corre por cuenta del admin e implica seleccionar una cuenta **Rider** encargada de recibir y entregar el pedido.
 
 + Ir al Panel e control o visitar `http://localhost/admin/dashboard`.
 + Podemos observar la opden aceptada y los puntos de recepción y entrega dibujados en el mapa.
